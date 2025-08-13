@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu GitHub</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: teal;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        .header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 20px 0;
+        }
+        .stats div {
+            font-size: 18px;
+        }
+        .stats div strong {
+            display: block;
+            font-size: 24px;
+        }
+        a {
+            background-color: teal;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: darkcyan;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img id="avatar" src="" alt="Foto de perfil">
+        <h2 id="nome"></h2>
+        <p id="usuario"></p>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div>Repositórios<strong id="repos"></strong></div>
+            <div>Seguidores<strong id="seguidores"></strong></div>
+            <div>Seguindo<strong id="seguindo"></strong></div>
+        </div>
+        <a id="link" href="#" target="_blank">Ver no GitHub</a>
+    </div>
+
+    <script>
+        const usuarioGitHub = "01xavier"; //usuário GitHub
+
+        fetch(`https://api.github.com/users/${usuarioGitHub}`)
+            .then(response => response.json())
+            .then(dados => {
+                document.getElementById("avatar").src = dados.avatar_url;
+                document.getElementById("nome").textContent = dados.name;
+                document.getElementById("usuario").textContent = `@${dados.login}`;
+                document.getElementById("repos").textContent = dados.public_repos;
+                document.getElementById("seguidores").textContent = dados.followers;
+                document.getElementById("seguindo").textContent = dados.following;
+                document.getElementById("link").href = dados.html_url;
+            })
+            .catch(error => console.error("Erro ao buscar dados do GitHub:", error));
+    </script>
+</body>
+</html>
